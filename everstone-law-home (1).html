@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everstone Law</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0a08;
+    --panel:#141310;
+    --panel2:#191713;
+    --gold:#c9a24b;
+    --gold-bright:#f0d78c;
+    --ivory:#ece6d8;
+    --muted:#8b8577;
+    --line: rgba(201,162,75,0.22);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--ink);color:var(--ivory);font-family:'Inter',sans-serif;font-weight:400;overflow-x:hidden;}
+  ::selection{background:var(--gold);color:var(--ink);}
+  h1,h2,h3,.serif{font-family:'Cormorant Garamond',serif;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+
+  /* NAV */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:900;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 48px; background:rgba(11,10,8,0.88); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:12px; font-family:'Cormorant Garamond',serif; font-size:20px; letter-spacing:2px; color:var(--gold-bright); cursor:pointer;}
+  .brand .mark{width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold);}
+  .navlinks{display:flex; gap:36px; align-items:center;}
+  .navlinks a{
+    font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; text-decoration:none;
+    cursor:pointer; transition:.25s; position:relative; padding-bottom:4px;
+  }
+  .navlinks a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:.3s;}
+  .navlinks a:hover{color:var(--gold-bright);}
+  .navlinks a:hover::after{width:100%;}
+  .cta-btn{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--ink); background:var(--gold);
+    border:none; padding:12px 24px; cursor:pointer; transition:.25s;
+  }
+  .cta-btn:hover{background:var(--gold-bright);}
+  .cta-ghost{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-bright); background:transparent;
+    border:1px solid var(--gold); padding:11px 23px; cursor:pointer; transition:.25s;
+  }
+  .cta-ghost:hover{background:rgba(201,162,75,0.1);}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:6px;}
+  .burger span{width:22px;height:1px;background:var(--gold);display:block;}
+
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--ink); z-index:1200; display:none;
+    flex-direction:column; align-items:center; justify-content:center; gap:34px;
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{font-family:'Cormorant Garamond',serif; font-size:30px; color:var(--ivory); text-decoration:none;}
+  .mobile-close{position:absolute; top:26px; right:32px; background:none; border:none; color:var(--gold); font-size:26px; cursor:pointer;}
+
+  /* HERO */
+  .hero{
+    min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; position:relative; padding:140px 24px 80px;
+    background: radial-gradient(ellipse at 50% -10%, rgba(201,162,75,0.14), transparent 60%), var(--ink);
+  }
+  .hero-frame{position:absolute; inset:28px; border:1px solid var(--line); pointer-events:none;}
+  .seal{width:88px;height:88px; border:1.5px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; margin-bottom:32px; position:relative;}
+  .seal::before{content:'';position:absolute;inset:8px;border:0.5px solid var(--gold);border-radius:50%;opacity:.6;}
+  .seal svg{width:36px;height:36px;}
+  .eyebrow{font-size:12px; letter-spacing:5px; color:var(--gold); text-transform:uppercase;}
+  .hero h1{font-size:clamp(42px,7.5vw,92px); font-weight:500; margin:16px 0 8px; line-height:1.04;}
+  .hero h1 em{font-style:italic; color:var(--gold-bright);}
+  .hero p.sub{font-size:16px; color:var(--muted); max-width:520px; line-height:1.7; margin:14px 0 40px;}
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; justify-content:center;}
+
+  .reveal{opacity:0; transform:translateY(36px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  section{padding:130px 24px;}
+  .section-head{max-width:640px; margin:0 auto 60px; text-align:center;}
+  .section-head h2{font-size:clamp(30px,4vw,44px); font-weight:500; margin:10px 0 0;}
+  .section-head p{color:var(--muted); font-size:15px; margin-top:14px; line-height:1.7;}
+
+  /* PRACTICE AREAS */
+  .practice-grid{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .practice-card{
+    background:var(--panel); padding:44px 34px; cursor:pointer; transition:.35s; position:relative; overflow:hidden;
+  }
+  .practice-card::before{
+    content:''; position:absolute; top:0; left:0; width:2px; height:0; background:var(--gold); transition:.4s;
+  }
+  .practice-card:hover::before{height:100%;}
+  .practice-card:hover{background:var(--panel2); transform:translateY(-3px);}
+  .picon{width:26px; height:26px; color:var(--gold); margin-bottom:18px; display:block;}
+  .practice-card .n{font-family:'Cormorant Garamond',serif; color:var(--muted); font-size:13px; margin-bottom:10px; display:block; letter-spacing:2px;}
+  .practice-card h3{font-size:22px; font-weight:500; margin:0 0 12px; color:var(--gold-bright);}
+  .practice-card p{font-size:14px; color:var(--muted); line-height:1.7; margin:0 0 18px;}
+  .practice-card .go{font-size:11px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; display:inline-flex; align-items:center; gap:6px;}
+  .practice-card .go svg{width:12px; height:12px; transition:.3s;}
+  .practice-card:hover .go svg{transform:translateX(4px);}
+
+  /* detail panel that opens on click */
+  .detail-overlay{
+    position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:1300; display:none;
+    align-items:center; justify-content:center; padding:24px;
+  }
+  .detail-overlay.open{display:flex;}
+  .detail-box{
+    background:var(--panel2); border:1px solid var(--gold); max-width:520px; width:100%;
+    padding:44px; position:relative;
+  }
+  .detail-box .close{position:absolute; top:16px; right:20px; background:none; border:none; color:var(--gold); font-size:22px; cursor:pointer;}
+  .detail-box .n{color:var(--gold); font-family:'Cormorant Garamond',serif; font-size:15px;}
+  .detail-box h3{font-size:28px; color:var(--gold-bright); margin:14px 0 16px;}
+  .detail-box p{font-size:15px; color:#cfc9ba; line-height:1.8;}
+
+  /* ABOUT / FOUNDER */
+  .about-wrap{max-width:1000px; margin:0 auto; display:grid; grid-template-columns:280px 1fr; gap:60px; align-items:start;}
+  .founder-card{border:1px solid var(--line); padding:34px; text-align:center; background:var(--panel);}
+  .founder-photo{width:100px;height:100px;border-radius:50%;border:1px solid var(--gold); margin:0 auto 20px; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:34px; color:var(--gold-bright); background:rgba(201,162,75,0.06);}
+  .founder-card h3{font-size:22px; margin:0 0 4px; color:var(--gold-bright);}
+  .founder-card .role{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+  .about-text p{font-size:16px; line-height:1.85; color:#cfc9ba; margin:0 0 20px;}
+  .stat-row{display:flex; gap:44px; margin-top:36px; flex-wrap:wrap;}
+  .stat b{display:block; font-family:'Cormorant Garamond',serif; font-size:34px; color:var(--gold-bright);}
+  .stat span{font-size:11px; letter-spacing:2px; color:var(--muted); text-transform:uppercase;}
+
+  /* PROCESS */
+  .process-row{max-width:1000px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:50px;}
+  .process-step{text-align:center; padding:0 10px; position:relative;}
+  .pnum{
+    width:52px; height:52px; border:1px solid var(--gold); border-radius:50%; margin:0 auto 22px;
+    display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif;
+    font-size:18px; color:var(--gold-bright);
+  }
+  .process-step h3{font-size:22px; color:var(--gold-bright); margin:0 0 12px; font-weight:500;}
+  .process-step p{font-size:14px; color:var(--muted); line-height:1.8; margin:0;}
+  @media (max-width:860px){ .process-row{grid-template-columns:1fr; gap:44px;} }
+
+  /* FAQ ACCORDION */
+  .faq-wrap{max-width:720px; margin:0 auto;}
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; text-align:left; background:none; border:none; color:var(--ivory);
+    padding:26px 4px; font-size:18px; font-family:'Cormorant Garamond',serif; cursor:pointer;
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .faq-q .plus{color:var(--gold); font-size:20px; transition:.3s; flex-shrink:0; margin-left:20px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .faq-a p{font-size:14px; color:var(--muted); line-height:1.8; padding:0 4px 26px;}
+
+  /* CONTACT */
+  .contact-wrap{max-width:640px; margin:0 auto;}
+  .field{margin-bottom:22px;}
+  .field label{display:block; font-size:11px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin-bottom:8px;}
+  .field input, .field textarea, .field select{
+    width:100%; background:var(--panel); border:1px solid var(--line); color:var(--ivory);
+    padding:14px 16px; font-family:'Inter'; font-size:14px; transition:.25s;
+  }
+  .field input:focus, .field textarea:focus, .field select:focus{outline:none; border-color:var(--gold);}
+  .field textarea{resize:vertical; min-height:110px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  .submit-btn{
+    width:100%; background:var(--gold); color:var(--ink); border:none; padding:16px; font-size:12px;
+    letter-spacing:2px; text-transform:uppercase; cursor:pointer; transition:.25s; margin-top:6px;
+  }
+  .submit-btn:hover{background:var(--gold-bright);}
+  .form-msg{margin-top:18px; font-size:13px; color:var(--gold-bright); display:none; text-align:center; border:1px solid var(--gold); padding:16px;}
+  .form-msg.show{display:block;}
+
+  footer{padding:80px 24px 44px; border-top:1px solid var(--line); text-align:center;}
+  footer .seal{margin:0 auto 24px; width:64px; height:64px;}
+  footer .seal svg{width:26px;height:26px;}
+  footer h2{font-size:26px; margin:0 0 10px;}
+  .foot-links{display:flex; gap:30px; justify-content:center; margin:26px 0; flex-wrap:wrap;}
+  .foot-links a{font-size:12px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; text-decoration:none;}
+  .foot-links a:hover{color:var(--gold-bright);}
+  .fine{font-size:11px; color:var(--muted); letter-spacing:1px;}
+
+  .to-top{
+    position:fixed; bottom:28px; right:28px; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--gold); background:var(--ink); color:var(--gold); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none;
+    transition:.35s; z-index:800;
+  }
+  .to-top.show{opacity:1; pointer-events:auto;}
+  .to-top:hover{background:var(--gold); color:var(--ink);}
+  .to-top svg{width:16px; height:16px;}
+
+  .disclaimer-bar{
+    background:var(--panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    padding:22px 24px; text-align:center;
+  }
+  .disclaimer-bar p{max-width:760px; margin:0 auto; font-size:12px; letter-spacing:.3px; color:var(--muted); line-height:1.8;}
+  .disclaimer-bar strong{color:var(--gold);}
+
+  .contact-info{display:flex; gap:40px; justify-content:center; flex-wrap:wrap; margin-bottom:50px;}
+  .contact-info a{
+    display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ivory);
+    font-size:15px; border:1px solid var(--line); padding:14px 22px; transition:.25s;
+  }
+  .contact-info a:hover{border-color:var(--gold); color:var(--gold-bright);}
+  .contact-info svg{width:16px; height:16px; stroke:var(--gold); flex-shrink:0;}
+
+  .legal-box{
+    max-width:640px; margin:50px auto 0; border:1px solid var(--line); padding:22px 26px; background:var(--panel);
+  }
+  .legal-box p{font-size:12px; color:var(--muted); line-height:1.85; margin:0;}
+  .legal-box strong{color:var(--gold-bright);}
+
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .burger{display:flex;}
+    .practice-grid{grid-template-columns:1fr;}
+    .about-wrap{grid-template-columns:1fr;}
+    .row2{grid-template-columns:1fr;}
+    section{padding:90px 20px;}
+    nav{padding:18px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span class="mark">E</span> EVERSTONE LAW</div>
+  <div class="navlinks">
+    <a href="#practice">Practice areas</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView()">Book consultation</button>
+  <button class="burger" onclick="document.getElementById('mmenu').classList.add('open')" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mmenu">
+  <button class="mobile-close" onclick="document.getElementById('mmenu').classList.remove('open')" aria-label="Close menu">×</button>
+  <a href="#practice" onclick="document.getElementById('mmenu').classList.remove('open')">Practice areas</a>
+  <a href="#about" onclick="document.getElementById('mmenu').classList.remove('open')">About</a>
+  <a href="#faq" onclick="document.getElementById('mmenu').classList.remove('open')">FAQ</a>
+  <a href="#contact" onclick="document.getElementById('mmenu').classList.remove('open')">Contact</a>
+</div>
+
+<section class="hero">
+  <div class="hero-frame"></div>
+  <div class="seal">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#c9a24b" stroke-width="1.3">
+      <path d="M20 6v22M8 12l-6 12M32 12l6 12M2 24h12M26 24h12M8 12l4 -6M32 12l-4 -6M12 6h16"/>
+      <ellipse cx="20" cy="32" rx="6" ry="1.6"/>
+    </svg>
+  </div>
+  <div class="eyebrow">Everstone Law</div>
+  <h1>Resolution built<br>on <em>clarity</em></h1>
+  <p class="sub">Founded by Zack Depuysselier, Everstone Law helps people resolve disputes through negotiation, mediation, and settlement — without setting foot in a courtroom.</p>
+  <div class="hero-actions">
+    <button class="cta-btn" onclick="document.getElementById('contact').scrollIntoView()">Book a consultation</button>
+    <button class="cta-ghost" onclick="document.getElementById('practice').scrollIntoView()">View services</button>
+  </div>
+  <p style="margin-top:34px; font-size:12px; letter-spacing:2px; color:var(--gold); text-transform:uppercase;">We do not go to court — we settle everything outside of court</p>
+</section>
+
+<div class="disclaimer-bar reveal">
+  <p><strong>Please note:</strong> Everstone Law does not go to court. We only resolve matters outside of court — through negotiation, mediation, and settlement. We do not provide courtroom representation or litigation services. Nothing on this site is legal advice, and contacting us does not create an attorney-client relationship.</p>
+</div>
+
+<section id="practice">
+  <div class="section-head reveal">
+    <div class="eyebrow">What we handle</div>
+    <h2>Practice areas</h2>
+    <p>Click any area for a plain-English overview of what we do and how we approach it.</p>
+  </div>
+  <div class="practice-grid" id="practice-grid"></div>
+</section>
+
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-box">
+    <button class="close" onclick="closeDetail()" aria-label="Close">×</button>
+    <span class="n" id="detailN"></span>
+    <h3 id="detailTitle"></h3>
+    <p id="detailBody"></p>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-head reveal">
+    <div class="eyebrow">Who we are</div>
+    <h2>About Everstone</h2>
+  </div>
+  <div class="about-wrap reveal">
+    <div class="founder-card">
+      <div class="founder-photo">ZD</div>
+      <h3>Zack Depuysselier</h3>
+      <div class="role">Founder, Everstone Law</div>
+    </div>
+    <div class="about-text">
+      <p>Everstone Law was founded by Zack Depuysselier on a simple premise: clients deserve to actually understand their own situation, not just be told to trust the process.</p>
+      <p>The firm does not go to court. Every matter is resolved outside of court — through negotiation, mediation, and settlement — across constitutional, criminal, civil, contract, tort, and property law questions. For matters that require courtroom litigation, we'll help you find the right litigation attorney.</p>
+      <div class="stat-row">
+        <div class="stat"><b>12+</b><span>Areas advised</span></div>
+        <div class="stat"><b>100%</b><span>Resolved outside court</span></div>
+        <div class="stat"><b>24hr</b><span>Response time</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-head reveal">
+    <div class="eyebrow">How it works</div>
+    <h2>From first call to resolution</h2>
+  </div>
+  <div class="process-row">
+    <div class="process-step reveal">
+      <div class="pnum">01</div>
+      <h3>Consultation</h3>
+      <p>We start with a free conversation to understand your situation and whether it's a fit for out-of-court resolution.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="pnum">02</div>
+      <h3>Negotiation</h3>
+      <p>We engage the other side directly — through negotiation or mediation — to work toward terms you can accept.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="pnum">03</div>
+      <h3>Settlement</h3>
+      <p>Once terms are reached, we put everything in writing so the resolution is clear, binding, and behind you.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="section-head reveal">
+    <div class="eyebrow">Questions</div>
+    <h2>Frequently asked</h2>
+  </div>
+  <div class="faq-wrap" id="faqWrap"></div>
+</section>
+
+<section id="contact">
+  <div class="section-head reveal">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Book a consultation</h2>
+    <p>Tell us briefly what's going on. We respond within one business day.</p>
+  </div>
+  <div class="contact-info reveal">
+    <a href="mailto:zackdepuysselier@gmail.com">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/></svg>
+      zackdepuysselier@gmail.com
+    </a>
+    <a href="tel:+16072392201">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      (607) 239-2201
+    </a>
+  </div>
+  <form class="contact-wrap reveal" id="contactForm">
+    <div class="row2">
+      <div class="field"><label for="fname">Full name</label><input id="fname" type="text" required placeholder="Jane Carter"></div>
+      <div class="field"><label for="femail">Email</label><input id="femail" type="email" required placeholder="jane@email.com"></div>
+    </div>
+    <div class="field">
+      <label for="farea">Practice area</label>
+      <select id="farea">
+        <option>Constitutional law</option>
+        <option>Criminal law</option>
+        <option>Civil law</option>
+        <option>Contract law</option>
+        <option>Tort law</option>
+        <option>Property law</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="field"><label for="fmsg">Tell us about your matter</label><textarea id="fmsg" required placeholder="A short description is fine — we'll ask follow-up questions."></textarea></div>
+    <button type="submit" class="submit-btn">Send to Everstone Law</button>
+    <div class="form-msg" id="formMsg"></div>
+  </form>
+  <div class="legal-box reveal">
+    <p><strong>Scope of services:</strong> Everstone Law provides out-of-court dispute resolution, negotiation, mediation, and advisory services only. We do not represent clients in courtroom litigation or trial proceedings. Submitting this form does not create an attorney-client relationship, and nothing on this site should be treated as legal advice for your specific situation. For matters requiring litigation, please consult a licensed litigation attorney in your jurisdiction.</p>
+  </div>
+</section>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<footer>
+  <div class="seal">
+    <svg viewBox="0 0 40 40" fill="none" stroke="#c9a24b" stroke-width="1.3">
+      <path d="M20 6v22M8 12l-6 12M32 12l6 12M2 24h12M26 24h12M8 12l4 -6M32 12l-4 -6M12 6h16"/>
+      <ellipse cx="20" cy="32" rx="6" ry="1.6"/>
+    </svg>
+  </div>
+  <h2>Everstone Law</h2>
+  <div class="foot-links">
+    <a href="#practice">Services</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+    <a href="mailto:zackdepuysselier@gmail.com">zackdepuysselier@gmail.com</a>
+    <a href="tel:+16072392201">(607) 239-2201</a>
+  </div>
+  <p class="fine">Founded &amp; led by Zack Depuysselier. Everstone Law provides out-of-court dispute resolution and advisory services only — not courtroom litigation. General information only, not legal advice; no attorney-client relationship is formed through this site.</p>
+</footer>
+
+<script>
+  const areas = [
+    {n:"01",title:"Constitutional law",short:"The outer limits on government power.",body:"We advise on matters involving individual rights against state action and questions of how far a law or policy is allowed to reach. We help clients understand their position and pursue resolution through negotiation and advocacy outside the courtroom."},
+    {n:"02",title:"Criminal law",short:"Guidance when charges are involved.",body:"We provide advisory support around criminal matters — helping clients understand the process, their rights, and options such as plea negotiation. For courtroom trial representation, we refer clients to a licensed litigation attorney."},
+    {n:"03",title:"Civil law",short:"Disputes between people or organizations.",body:"Disagreements over money owed, duties, or obligations — resolved wherever possible through negotiation and structured settlement rather than a courtroom trial."},
+    {n:"04",title:"Contract law",short:"When a promise gets broken.",body:"We draft contracts built to hold up under pressure, and when one is broken, we work to resolve the dispute through negotiation and settlement rather than litigation."},
+    {n:"05",title:"Tort law",short:"Injury, negligence, and harm.",body:"Whether it's a careless act that caused injury or an intentional wrong, we help clients pursue fair compensation through negotiation and settlement discussions."},
+    {n:"06",title:"Property law",short:"Ownership, leases, and boundaries.",body:"Title disputes, lease disagreements, and boundary conflicts — we help clarify ownership rights and work toward resolution without going to court."},
+  ];
+
+  const icons = {
+    "01":'<path d="M12 3v18M7 7l-5 9M17 7l5 9M2 16h10M12 16h10M7 7l5-4M17 7l-5-4M9 3h6"/>',
+    "02":'<circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/>',
+    "03":'<path d="M4 21h16M6 21V9l6-5 6 5v12M10 21v-6h4v6"/>',
+    "04":'<path d="M6 3h9l5 5v13H6z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+    "05":'<path d="M12 3l3 6 6 1-4.5 4.5L18 21l-6-3-6 3 1.5-6.5L3 10l6-1z"/>',
+    "06":'<path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/>'
+  };
+
+  const grid = document.getElementById('practice-grid');
+  areas.forEach(a => {
+    const card = document.createElement('div');
+    card.className = 'practice-card';
+    card.innerHTML = `
+      <svg class="picon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${icons[a.n]}</svg>
+      <span class="n">${a.n}</span>
+      <h3>${a.title}</h3>
+      <p>${a.short}</p>
+      <span class="go">Read more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    `;
+    card.onclick = () => openDetail(a);
+    grid.appendChild(card);
+  });
+
+  function openDetail(a){
+    document.getElementById('detailN').textContent = a.n;
+    document.getElementById('detailTitle').textContent = a.title;
+    document.getElementById('detailBody').textContent = a.body;
+    document.getElementById('detailOverlay').classList.add('open');
+  }
+  function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
+  document.getElementById('detailOverlay').addEventListener('click', (e) => { if(e.target.id === 'detailOverlay') closeDetail(); });
+
+  const faqs = [
+    {q:"Does Everstone Law represent clients in court?", a:"No — we do not go to court. We only settle matters outside of court, through negotiation, mediation, and settlement. If your matter requires courtroom litigation, we'll help point you toward a licensed litigation attorney."},
+    {q:"How quickly will Everstone Law respond?", a:"We respond to every consultation request within one business day, usually sooner."},
+    {q:"Do you offer free initial consultations?", a:"Yes — the first consultation is free so we can understand your matter before any commitment is made."},
+    {q:"What areas of law do you cover?", a:"Constitutional, criminal, civil, contract, tort, and property matters — always with an eye toward resolving them without going to trial."},
+    {q:"Does contacting Everstone Law create an attorney-client relationship?", a:"No. Nothing on this site is legal advice, and no attorney-client relationship is formed until both sides sign a written engagement agreement."},
+  ];
+  const faqWrap = document.getElementById('faqWrap');
+  faqs.forEach(f => {
+    const item = document.createElement('div');
+    item.className = 'faq-item';
+    item.innerHTML = `
+      <button class="faq-q">${f.q}<span class="plus">+</span></button>
+      <div class="faq-a"><p>${f.a}</p></div>
+    `;
+    const btn = item.querySelector('.faq-q');
+    const ans = item.querySelector('.faq-a');
+    btn.onclick = () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; });
+      if(!isOpen){ item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+    };
+    faqWrap.appendChild(item);
+  });
+
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const msg = document.getElementById('formMsg');
+    msg.textContent = "Thank you — your message has been received. Everstone Law will follow up within one business day.";
+    msg.classList.add('show');
+    this.querySelectorAll('input,textarea').forEach(el => el.value = '');
+    this.querySelector('select').selectedIndex = 0;
+  });
+
+  const bar2 = document.getElementById('toTop');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 600){ bar2.classList.add('show'); } else { bar2.classList.remove('show'); }
+  });
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e,i) => {
+      if(e.isIntersecting){ setTimeout(()=> e.target.classList.add('in'), i*40); obs.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
